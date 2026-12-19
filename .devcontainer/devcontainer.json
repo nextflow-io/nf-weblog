@@ -1,0 +1,7 @@
+{
+    "name": "nf-weblog",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "remoteUser": "vscode"
+}
