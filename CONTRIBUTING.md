@@ -4,22 +4,39 @@ Contributions are welcome. Fork [this repository](https://github.com/nextflow-io
 
 ## Development
 
-Build and install the plugin to your local Nextflow installation:
+In VS Code with Docker and the Dev Containers extension, open this repository
+and run **Dev Containers: Reopen in Container**. The container includes JDK 21,
+Nextflow 25.10.9, Make and Python 3. Use the checked-in Gradle wrapper.
+You can also run the same commands with a local toolchain.
+
+Run the unit tests, build the plugin ZIP and install it locally:
 
 ```bash
-make install
+make test assemble install
 ```
 
-Start the test endpoint, which prints every POST request it receives:
+Start the test endpoint in one terminal:
 
 ```bash
 ./echo.py
 ```
 
-In another terminal, run the test pipeline:
+In a second terminal in the same environment, run the test workflow twice
+from the repository root:
 
 ```bash
-nextflow run nf-weblog-test -plugins nf-weblog@<version>
+nextflow run nf-weblog-test/ -plugins "nf-weblog@$(cat VERSION)"
+nextflow run nf-weblog-test/ -plugins "nf-weblog@$(cat VERSION)" -resume
+```
+
+Look for `process_completed` on the first run and `process_cached` on resume
+in the endpoint output. The test workflow enables `weblog.includeCached`.
+Stop the endpoint with Ctrl+C.
+
+To preview the release tasks without publishing or providing a registry token:
+
+```bash
+./gradlew --dry-run releasePluginIfNotExists
 ```
 
 ## Publishing
