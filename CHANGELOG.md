@@ -4,6 +4,11 @@ All notable changes to the nf-weblog plugin will be documented here.
 
 See [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [1.3.0] - 2026-12-18
+
+- Use pins for GitHub Action workflow revisions (#19)
+- Add process_cached events (#20)
+
 ## [1.2.0] - 2026-09-23
 
 - Bump Nextflow 25.10 (#14)
